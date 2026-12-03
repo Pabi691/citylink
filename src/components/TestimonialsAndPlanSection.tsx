@@ -10,8 +10,15 @@ import {
   Phone,
   ExternalLink,
   ShieldCheck,
+  CheckCircle2,
 } from 'lucide-react';
+import { TiltCard3D } from '../../citylink_movers_hero_section';
 import { BUSINESS_INFO, TESTIMONIALS } from '../data/siteData';
+import {
+  SpotlightCard,
+  BorderBeamCard,
+  ShinySectionBadge,
+} from './MagicPrimitives';
 
 export function TestimonialsAndPlanSection({
   onScrollToQuote,
@@ -41,11 +48,12 @@ export function TestimonialsAndPlanSection({
             <div className="lg:col-span-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-red-600">
-                    Testimonials
-                  </span>
-                  <h2 className="mt-1.5 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
-                    What Our <span className="text-red-600">Clients Say</span>
+                  <ShinySectionBadge text="Testimonials" />
+                  <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
+                    What Our{' '}
+                    <span className="bg-gradient-to-r from-red-600 via-rose-600 to-red-500 bg-clip-text text-transparent">
+                      Clients Say
+                    </span>
                   </h2>
                 </div>
 
@@ -54,7 +62,7 @@ export function TestimonialsAndPlanSection({
                   href={BUSINESS_INFO.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 shadow-2xs transition-colors hover:border-red-200 hover:bg-white"
+                  className="inline-flex items-center gap-2.5 rounded-2xl border border-zinc-200/90 bg-white px-3.5 py-2 shadow-sm transition-all hover:border-red-200 hover:shadow-md"
                 >
                   <img
                     src="/images/googlelogo.png"
@@ -77,7 +85,7 @@ export function TestimonialsAndPlanSection({
                 </a>
               </div>
 
-              {/* Animated Testimonial Cards */}
+              {/* Animated Testimonial Spotlight Cards */}
               <div className="mt-8 space-y-4">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -89,9 +97,9 @@ export function TestimonialsAndPlanSection({
                     className="space-y-4"
                   >
                     {visibleTestimonials.map((t) => (
-                      <div
+                      <SpotlightCard
                         key={t.id}
-                        className="relative rounded-2xl border border-zinc-200/90 bg-gradient-to-br from-white to-zinc-50/70 p-6 shadow-sm"
+                        className="bg-gradient-to-br from-white to-zinc-50/70 p-6"
                       >
                         <Quote className="absolute right-5 top-5 h-8 w-8 text-red-100" />
                         <div className="flex items-center gap-1 text-amber-400 mb-3">
@@ -102,9 +110,9 @@ export function TestimonialsAndPlanSection({
                         <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-700">
                           “{t.quote}”
                         </p>
-                        <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-red-600 text-xs font-extrabold text-white">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-red-600 to-rose-600 text-xs font-extrabold text-white shadow-xs">
                               {t.initial}
                             </div>
                             <div>
@@ -116,11 +124,11 @@ export function TestimonialsAndPlanSection({
                               </p>
                             </div>
                           </div>
-                          <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-semibold text-red-700">
+                          <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-bold text-red-700 ring-1 ring-red-100">
                             {t.service}
                           </span>
                         </div>
-                      </div>
+                      </SpotlightCard>
                     ))}
                   </motion.div>
                 </AnimatePresence>
@@ -135,7 +143,7 @@ export function TestimonialsAndPlanSection({
                     onClick={() =>
                       setActivePage((p) => (p - 1 + totalPages) % totalPages)
                     }
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:border-red-300 hover:text-red-600 cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 shadow-2xs transition-colors hover:border-red-300 hover:text-red-600 cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -158,7 +166,7 @@ export function TestimonialsAndPlanSection({
                     type="button"
                     aria-label="Next reviews"
                     onClick={() => setActivePage((p) => (p + 1) % totalPages)}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:border-red-300 hover:text-red-600 cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 shadow-2xs transition-colors hover:border-red-300 hover:text-red-600 cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -183,60 +191,72 @@ export function TestimonialsAndPlanSection({
               </div>
             </div>
 
-            {/* Right: Real Branded Lorry Image (City-Link-lory.jpg) */}
+            {/* Right: Real Branded Lorry Image inside Aceternity 3D Tilt + BorderBeam */}
             <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-zinc-50 p-3 shadow-2xl shadow-zinc-900/10">
-                <img
-                  src="/images/City-Link-lory.jpg"
-                  alt="Citylink Movers Branded Intercity Lorry in Edinburgh"
-                  className="h-[340px] sm:h-[420px] w-full rounded-2xl object-cover"
-                />
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 border border-zinc-100">
-                  <div className="flex items-center gap-2.5">
-                    <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
-                    <div>
-                      <p className="text-xs font-extrabold text-zinc-900">
-                        Dedicated Citylink Fleet — Edinburgh EH14
-                      </p>
-                      <p className="text-[11px] text-zinc-500">
-                        Tail-lift lorries, Luton vans &amp; padded furniture transit
-                      </p>
-                    </div>
+              <TiltCard3D>
+                <BorderBeamCard innerClassName="bg-gradient-to-br from-white via-rose-50/25 to-zinc-50 p-3">
+                  <div className="relative overflow-hidden rounded-2xl">
+                    <img
+                      src="/images/City-Link-lory.jpg"
+                      alt="Citylink Movers Branded Intercity Lorry in Edinburgh"
+                      className="h-[340px] sm:h-[420px] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    />
+                    <motion.div
+                      animate={{ y: [0, -4, 0] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/95 px-3 py-1.5 text-xs font-bold text-zinc-900 shadow-lg backdrop-blur-md"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                      <span>60+ Verified 5★ Reviews</span>
+                    </motion.div>
                   </div>
-                  <a
-                    href={BUSINESS_INFO.googleReviewsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100"
-                  >
-                    <span>5.0★ Google</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 border border-zinc-100">
+                    <div className="flex items-center gap-2.5">
+                      <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+                      <div>
+                        <p className="text-xs font-extrabold text-zinc-900">
+                          Dedicated Citylink Fleet — Edinburgh EH14
+                        </p>
+                        <p className="text-[11px] text-zinc-500">
+                          Tail-lift lorries, Luton vans &amp; padded furniture transit
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href={BUSINESS_INFO.googleReviewsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100"
+                    >
+                      <span>5.0★ Google</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+                </BorderBeamCard>
+              </TiltCard3D>
             </div>
           </div>
         </div>
       </section>
 
       {/* ====================================================================
-          "HAVE A PLAN TO MOVE" CTA SECTION (Light Theme + Legacy plan1.png)
+          "HAVE A PLAN TO MOVE" CTA SECTION (Light Theme + BorderBeam + plan1.png)
       ==================================================================== */}
       <section className="relative py-12 sm:py-16 bg-zinc-50/70 border-y border-zinc-200/80">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl p-[1.5px] shadow-xl shadow-red-900/8">
-            {/* Magic UI Border Beam */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-[100%] animate-border-beam bg-[conic-gradient(from_0deg,transparent_0deg,transparent_255deg,#DC2626_305deg,#FB7185_335deg,transparent_360deg)]"
-            />
-            <div className="relative grid grid-cols-1 items-center gap-8 rounded-[22.5px] bg-gradient-to-r from-white via-rose-50/40 to-white px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-dot-grid-soft opacity-40"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <BorderBeamCard innerClassName="bg-gradient-to-r from-white via-rose-50/40 to-white px-6 py-8 sm:px-10 sm:py-10">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 border border-red-200 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-700">
-                  Ready When You Are
-                </span>
+                <ShinySectionBadge text="Ready When You Are" />
                 <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
-                  Have A Plan To <span className="text-red-600">Move?</span>
+                  Have A Plan To{' '}
+                  <span className="bg-gradient-to-r from-red-600 via-rose-600 to-red-500 bg-clip-text text-transparent">
+                    Move?
+                  </span>
                 </h2>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600">
                   Looking to relocate your home, office, piano, or furniture? Contact Citylink Movers for efficient removals and storage solutions. Whether it’s a local Edinburgh move or a cross-country UK relocation, our experienced crew ensures a seamless transition.
@@ -249,15 +269,15 @@ export function TestimonialsAndPlanSection({
                         ? onScrollToQuote()
                         : window.scrollTo({ top: 0, behavior: 'smooth' })
                     }
-                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition-all hover:bg-red-700 cursor-pointer"
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition-all hover:shadow-red-600/40 cursor-pointer"
                   >
                     <div className="pointer-events-none absolute inset-0 -translate-x-full animate-shimmer-sweep bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-                    <span>GET A QUOTE</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    <span className="relative">GET A QUOTE</span>
+                    <ArrowRight className="relative h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
                   <a
                     href={BUSINESS_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3.5 text-sm font-bold text-zinc-900 hover:border-red-300 hover:text-red-600"
+                    className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3.5 text-sm font-bold text-zinc-900 shadow-xs hover:border-red-300 hover:text-red-600"
                   >
                     <Phone className="h-4 w-4 text-red-600" />
                     <span>{BUSINESS_INFO.phoneDisplay}</span>
@@ -269,11 +289,11 @@ export function TestimonialsAndPlanSection({
                 <img
                   src="/images/plan1.png"
                   alt="Citylink Movers friendly team member leaning on branded moving box"
-                  className="h-60 sm:h-72 w-auto object-contain drop-shadow-lg"
+                  className="h-60 sm:h-72 w-auto object-contain drop-shadow-lg transition-transform duration-500 hover:scale-105"
                 />
               </div>
             </div>
-          </div>
+          </BorderBeamCard>
         </div>
       </section>
     </>

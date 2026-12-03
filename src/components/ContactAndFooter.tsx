@@ -14,6 +14,11 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { BUSINESS_INFO, SERVICES_CATALOG } from '../data/siteData';
+import {
+  SpotlightCard,
+  BorderBeamCard,
+  ShinySectionBadge,
+} from './MagicPrimitives';
 
 interface ContactAndFooterProps {
   hideContactForm?: boolean;
@@ -79,14 +84,14 @@ export function ContactAndFooter({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               {/* Left Info Column */}
-              <div className="lg:col-span-5 space-y-6">
+              <div className="lg:col-span-5 space-y-5">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-red-700">
-                    24/7 Moving Support
-                  </span>
+                  <ShinySectionBadge text="24/7 Moving Support" />
                   <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
                     Ready to Move?{' '}
-                    <span className="text-red-600">Request Your Free Quote</span>
+                    <span className="bg-gradient-to-r from-red-600 via-rose-600 to-red-500 bg-clip-text text-transparent">
+                      Request Your Free Quote
+                    </span>
                   </h2>
                   <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-600">
                     Fill in your moving details or call our Edinburgh dispatch desk directly for a clear, fixed-price quotation with zero obligation.
@@ -98,69 +103,76 @@ export function ContactAndFooter({
                     href={BUSINESS_INFO.mapsShareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start gap-3.5 rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-4 transition-colors hover:border-red-200 hover:bg-white"
+                    className="block"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
-                      <MapPin className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-                        Visit Our Office
-                      </p>
-                      <p className="mt-0.5 text-sm font-bold text-zinc-900">
-                        {BUSINESS_INFO.address}
-                      </p>
-                    </div>
+                    <SpotlightCard className="bg-zinc-50/70 p-4">
+                      <div className="flex items-start gap-3.5">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100">
+                          <MapPin className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                            Visit Our Office
+                          </p>
+                          <p className="mt-0.5 text-sm font-bold text-zinc-900">
+                            {BUSINESS_INFO.address}
+                          </p>
+                        </div>
+                      </div>
+                    </SpotlightCard>
                   </a>
 
-                  <a
-                    href={BUSINESS_INFO.phoneHref}
-                    className="flex items-start gap-3.5 rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-4 transition-colors hover:border-red-200 hover:bg-white"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
-                      <Phone className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-                        Call Us On
-                      </p>
-                      <p className="mt-0.5 text-base font-extrabold text-zinc-900">
-                        {BUSINESS_INFO.phoneDisplay}
-                      </p>
-                    </div>
+                  <a href={BUSINESS_INFO.phoneHref} className="block">
+                    <SpotlightCard className="bg-zinc-50/70 p-4">
+                      <div className="flex items-start gap-3.5">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 ring-1 ring-red-100">
+                          <Phone className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                            Call Us On
+                          </p>
+                          <p className="mt-0.5 text-base font-extrabold text-zinc-900">
+                            {BUSINESS_INFO.phoneDisplay}
+                          </p>
+                        </div>
+                      </div>
+                    </SpotlightCard>
                   </a>
 
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                      <Clock className="h-5 w-5" />
+                  <SpotlightCard className="bg-zinc-50/70 p-4">
+                    <div className="flex items-start gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
+                        <Clock className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                          Opening Hours
+                        </p>
+                        <p className="mt-0.5 text-sm font-bold text-zinc-900">
+                          {BUSINESS_INFO.hours}
+                        </p>
+                        <p className="text-xs text-zinc-500">
+                          24-hour scheduled intercity removals across the UK
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-                        Opening Hours
-                      </p>
-                      <p className="mt-0.5 text-sm font-bold text-zinc-900">
-                        {BUSINESS_INFO.hours}
-                      </p>
-                      <p className="text-xs text-zinc-500">
-                        24-hour scheduled intercity removals across the UK
-                      </p>
-                    </div>
-                  </div>
+                  </SpotlightCard>
                 </div>
 
                 {/* Delivery photo card using previous delivery-man-1.jpg */}
-                <div className="overflow-hidden rounded-2xl border border-zinc-200/90 bg-white p-2 shadow-sm">
+                <SpotlightCard className="p-2">
                   <img
                     src="/images/delivery-man-1.jpg"
                     alt="Citylink Movers friendly team delivering moving boxes"
                     className="h-44 w-full rounded-xl object-cover"
                   />
-                </div>
+                </SpotlightCard>
               </div>
 
-              {/* Right Interactive Booking / Enquiry Form */}
+              {/* Right Interactive Booking / Enquiry Form inside Magic UI BorderBeam */}
               <div className="lg:col-span-7">
-                <div className="rounded-3xl border border-zinc-200/90 bg-white p-6 sm:p-8 shadow-xl shadow-zinc-900/5">
+                <BorderBeamCard innerClassName="p-6 sm:p-8">
                   <div className="mb-6 flex items-center justify-between gap-2 border-b border-zinc-100 pb-4">
                     <div>
                       <h3 className="text-xl font-extrabold text-zinc-900">
@@ -348,14 +360,14 @@ export function ContactAndFooter({
 
                     <button
                       type="submit"
-                      className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition-all hover:bg-red-700 cursor-pointer"
+                      className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition-all hover:shadow-red-600/35 cursor-pointer"
                     >
                       <div className="pointer-events-none absolute inset-0 -translate-x-full animate-shimmer-sweep bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-                      <span>Submit Moving Enquiry</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <span className="relative">Submit Moving Enquiry</span>
+                      <ArrowRight className="relative h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </button>
                   </form>
-                </div>
+                </BorderBeamCard>
               </div>
             </div>
           </div>

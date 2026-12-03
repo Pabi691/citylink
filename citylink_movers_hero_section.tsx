@@ -331,7 +331,7 @@ export function TiltCard3D({
   };
 
   return (
-    <div style={{ perspective: 1200 }} className="w-full">
+    <div style={{ perspective: 1200 }} className="w-full flex-1 flex flex-col">
       <motion.div
         ref={cardRef}
         onMouseMove={handleMouseMove}
@@ -341,7 +341,7 @@ export function TiltCard3D({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className={`relative transition-shadow duration-300 ${className}`}
+        className={`relative flex-1 transition-shadow duration-300 ${className}`}
       >
         {children}
       </motion.div>
@@ -495,11 +495,12 @@ export function CitylinkHero({
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-10">
             {/* ==============================================================
                 LEFT COLUMN: HEADLINE + MAGIC UI BORDER BEAM QUOTE CALCULATOR
             ============================================================== */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 flex flex-col justify-between">
+              <div>
               {/* Magic UI Animated Shiny Badge */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -543,13 +544,94 @@ export function CitylinkHero({
                 60 seconds.
               </motion.p>
 
+              {/* HERO SERVICES QUICK-SELECT GRID (8 Services with Icons) */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.2 }}
+                className="mt-5"
+              >
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">
+                    Our Removal Services
+                  </span>
+                  <span className="text-[11px] font-semibold text-red-600">
+                    Tap to select for quote
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {HERO_SERVICES.map((service) => {
+                    const Icon = service.icon;
+                    const active = service.id === selectedServiceId;
+                    const compactLabel =
+                      service.id === 'home'
+                        ? 'Home Removals'
+                        : service.id === 'furniture'
+                        ? 'Furniture'
+                        : service.id === 'office'
+                        ? 'Office Moves'
+                        : service.id === 'piano'
+                        ? 'Piano Moves'
+                        : service.id === 'storage'
+                        ? 'Self Storage'
+                        : service.id === 'commercial'
+                        ? 'Commercial'
+                        : service.id === 'single-item'
+                        ? 'Single Item'
+                        : 'Man & Van';
+                    return (
+                      <button
+                        key={service.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedServiceId(service.id);
+                          setQuoteResult(null);
+                          setBookingConfirmed(false);
+                        }}
+                        className={`group relative flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-all cursor-pointer ${
+                          active
+                            ? 'border-red-500/70 bg-red-50/90 shadow-sm shadow-red-600/10'
+                            : 'border-zinc-200/90 bg-white/95 hover:border-red-200 hover:bg-rose-50/40'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="heroQuickServiceGlow"
+                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                            className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-red-500/40"
+                          />
+                        )}
+                        <span
+                          className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                            active
+                              ? 'bg-red-600 text-white shadow-xs'
+                              : 'bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white'
+                          }`}
+                        >
+                          <Icon className="h-3.5 w-3.5" />
+                        </span>
+                        <span
+                          className={`relative min-w-0 truncate text-[11.5px] font-bold ${
+                            active
+                              ? 'text-red-700'
+                              : 'text-zinc-800 group-hover:text-red-600'
+                          }`}
+                        >
+                          {compactLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+
               {/* INTERACTIVE INSTANT QUOTE CARD WITH MAGIC UI BORDER BEAM */}
               <motion.div
                 ref={quoteCardRef}
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.24 }}
-                className={`relative mt-7 rounded-2xl p-[1.5px] overflow-hidden shadow-xl shadow-red-900/8 transition-all duration-300 ${
+                className={`relative mt-5 rounded-2xl p-[1.5px] overflow-hidden shadow-xl shadow-red-900/8 transition-all duration-300 ${
                   quoteHighlight ? 'ring-4 ring-red-500/30 scale-[1.01]' : ''
                 }`}
               >
@@ -834,6 +916,8 @@ export function CitylinkHero({
                 </div>
               </motion.div>
 
+              </div>
+
               {/* MAGIC UI NUMBER TICKER METRICS */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
@@ -875,10 +959,10 @@ export function CitylinkHero({
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.2 }}
-              className="lg:col-span-6 lg:pt-2"
+              className="lg:col-span-6 flex flex-col justify-between"
             >
-              <TiltCard3D className="rounded-3xl">
-                <div className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-white via-rose-50/35 to-slate-50 p-5 sm:p-6 shadow-2xl shadow-zinc-900/10">
+              <TiltCard3D className="rounded-3xl h-full">
+                <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200/90 bg-gradient-to-br from-white via-rose-50/35 to-slate-50 p-5 sm:p-6 shadow-2xl shadow-zinc-900/10">
                   {/* Subtle Light Crimson Dot Grid & Warm Top Glow */}
                   <div
                     aria-hidden="true"
@@ -908,8 +992,8 @@ export function CitylinkHero({
                   </div>
 
                   {/* Interactive Light UK Route Map + Citylink Luton Van Showcase */}
-                  <div className="relative my-4 flex flex-col items-center justify-center">
-                    <div className="relative flex h-[280px] sm:h-[310px] w-full items-center justify-center">
+                  <div className="relative my-4 flex flex-1 flex-col items-center justify-center">
+                    <div className="relative flex h-[300px] sm:h-[360px] w-full items-center justify-center">
                       <svg
                         viewBox="0 0 360 340"
                         className="h-full w-full max-w-[360px] overflow-visible opacity-95"
@@ -1059,18 +1143,21 @@ export function CitylinkHero({
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: 0.3 }}
-                      className="relative -mt-8 flex w-full items-center justify-between gap-3 rounded-2xl border border-zinc-200/80 bg-white/95 px-4 py-2.5 shadow-sm backdrop-blur-sm"
+                      className="relative mt-4 flex w-full items-center justify-between gap-4 rounded-2xl border border-zinc-200/80 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-sm"
                     >
-                      <div className="min-w-0">
+                      <div className="min-w-0 space-y-1">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-red-600">
                           Our Branded Fleet
                         </p>
-                        <p className="text-xs font-bold text-zinc-900 truncate">
+                        <p className="text-sm font-extrabold text-zinc-900 truncate">
                           Tail-Lift Luton Vans &amp; 7.5t Lorries
+                        </p>
+                        <p className="text-[11px] text-zinc-500">
+                          Same-day &amp; next-day UK intercity runs
                         </p>
                         <a
                           href={BUSINESS_INFO.phoneHref}
-                          className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-zinc-600 hover:text-red-600"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-700 hover:text-red-600"
                         >
                           <Phone className="h-3 w-3 text-red-600" />
                           <span>Dispatch: {BUSINESS_INFO.phoneDisplay}</span>
@@ -1079,7 +1166,7 @@ export function CitylinkHero({
                       <img
                         src="/images/banner2.png"
                         alt="Citylink Movers Luton Removal Van"
-                        className="h-20 sm:h-24 w-auto object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
+                        className="h-24 sm:h-28 w-auto shrink-0 object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
                       />
                     </motion.div>
                   </div>
@@ -1129,6 +1216,34 @@ export function CitylinkHero({
                   </div>
                 </div>
               </TiltCard3D>
+
+              {/* RIGHT COLUMN MATCHING TRUST STRIP (ALIGNS WITH LEFT METRICS) */}
+              <div className="mt-7 grid grid-cols-3 gap-4 border-t border-zinc-200/80 pt-6">
+                <div>
+                  <p className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+                    £5M
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-zinc-500">
+                    Liability Insured
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+                    5.0★
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-zinc-500">
+                    Google Rating
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+                    7 Days
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-zinc-500">
+                    8am – 10pm Dispatch
+                  </p>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
